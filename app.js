@@ -464,4 +464,4 @@ async function sendAngle() {
     BLE_WriteBusy = false;
   }
 }
-setInterval(sendAngle, 200);
+setInterval(sendAngle, 100);
