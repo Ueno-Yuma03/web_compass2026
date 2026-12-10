@@ -348,7 +348,7 @@
 
 /*タップすると波紋を追加するボタン*/
     .ripple-btn {
-        margin:50px auto 0;
+        margin:35px auto 0;
         display: block;
         padding: 0.3em 1em;
         text-decoration: none;
@@ -380,7 +380,7 @@
     /*モードを途中から切り替えるボタン*/
     .range-switch{
         display: none;
-        gap: 15px;
+        gap: 10px;
         justify-content: center;
         margin-top: 10px;
     }
@@ -398,6 +398,43 @@
     }
     .range-btn:hover{
         background: #777779;
+        color: #FFF;
+    }
+
+    /*Arduinoへ接続するボタン*/
+    #ble-connect-btn{
+        margin: 20px auto 0;
+        display: block;
+        padding: 0.3em 1em;
+        text-decoration: none;
+        background: #FFF;
+        color: #779cc7;
+        border: solid 2px #779cc7;
+        border-radius: 2px;
+    }
+    #ble-connect-btn:hover{
+        background: #779cc7;
+        color: #FFF;
+    }
+
+    #servoMode{
+        display: none;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 15px;
+    }
+    #servoMode button{
+        padding: 10px 20px;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        background: #FFF;
+        color: #779cc7;
+        border: solid 2px #779cc7;
+        border-radius: 2px;
+    }
+    #servoMode button:hover{
+        background: #779cc7;
         color: #FFF;
     }
 
@@ -445,7 +482,7 @@
 /*ラベルの要素その２*/
     .degreeLabel{
     position:absolute;
-    font: size 13px;
+    font: size 11px;
     font-weight:bold;
     z-index:5;
     transform: translate(-50%, -50%);

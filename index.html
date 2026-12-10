@@ -53,7 +53,7 @@
 <pre id="normal-test"></pre>
 <pre id="absolute-test"></pre>
 <p id="tilt-warning"></p>
-<div class="compass_wrapper" id="compass">
+<div class="compass_wrapper" id="compass">  <!--コンパス-->
   <div class="dial">
     <div class="circle"></div>
     <div class="circle1"></div>
@@ -65,18 +65,23 @@
   </div>
   <div class="arrow"></div>
 </div>
-<p id="countdown"></p>
+<p id="countdown"></p>      <!--カウントダウン-->
 <button class="ripple-btn">開始</button>
-<div class="range-switch">
+<div class="range-switch">  <!--途中で範囲を変更するボタン-->
   <button type="button" class="range-btn" data-range="45">45°モード</button>
   <button type="button" class="range-btn" data-range="90">90°モード</button>
 </div>
 <p id="ang_val"></p>
 <p id="debug"></p>
-<div id="bluetooth-area">
+<div id="bluetooth-area">   <!--BLE用-->
     <button id="ble-connect-btn">Arduinoに接続</button>
     <p id="ble-status">未接続</p>
-    <p id="ble-send-status">送信待機中</p>
+    <!--<p id="ble-send-status">送信待機中</p> -->
+</div>
+<div id="servoMode">       <!--サーボモータ倍率変更ボタン-->
+  <button onclick="setServoMode('small')">1倍</button>
+  <button onclick="setServoMode('medium')">2倍</button>
+  <button onclick="setServoMode('large')">3倍</button>
 </div>
 </div>
 </body>

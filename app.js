@@ -38,7 +38,8 @@ let BLE_Device = null;
 let BLE_Char = null;
 const BLEConnectBtn = document.getElementById("ble-connect-btn");
 const BLE_Status = document.getElementById("ble-status");
-const BLESendStatus = document.getElementById("ble-send-status");
+//const BLESendStatus = document.getElementById("ble-send-status");
+
 
 /*モード選択*/
 document.querySelectorAll(".mode-btn").forEach(button => {
@@ -412,13 +413,7 @@ function formatOrientation(event, name) {
     `beta: ${event.beta?.toFixed(1)}\n` +
     `gamma: ${event.gamma?.toFixed(1)}\n`
   );
-}/*
-window.addEventListener("deviceorientation", event => {
-  normalOutput.textContent = formatOrientation(event, "通常イベント");
-});
-window.addEventListener("deviceorientationabsolute", event => {
-  absoluteOutput.textContent = formatOrientation(event, "絶対方位イベント");
-});*/
+}
 
 // Arduino Uno R4 WiFiにBLE接続
 BLEConnectBtn.addEventListener("click", async () => {
@@ -431,36 +426,58 @@ BLEConnectBtn.addEventListener("click", async () => {
     BLE_Device.addEventListener("gattserverdisconnected", () => {
       BLE_Char = null;
       BLE_Status.textContent = "切断されました";
+      document.getElementById("servoMode").style.display = "none";
     });
     const server = await BLE_Device.gatt.connect();                   // Arduinoに接続
     const service = await server.getPrimaryService(SERVICE_UUID);     // BLEサービスを取得
     BLE_Char = await service.getCharacteristic(CHARACTERISTIC_UUID);  // 角度データ用の特性を取得
-    BLE_Status.textContent = "Arduinoに接続しました";
+    //BLE_Status.textContent = "Arduinoに接続しました";
+    document.getElementById("servoMode").style.display = "flex";
   }catch(error) {
     BLE_Status.textContent = "接続失敗：" + error.message;
     console.error(error);
   }
 });
 
+//サーボモータの倍率をいじる関数
+let angleLimit = 120;
+let angleGain = 1;
+function setServoMode(mode) {
+  if (mode === "small") {
+    angleLimit = 120;
+    angleGain = 1;
+  }
+  else if (mode === "medium") {
+    angleLimit = 60;
+    angleGain = 2;
+  }
+  else if (mode === "large") {
+    angleLimit = 40;
+    angleGain = 3;
+  }
+  sendAngle();
+}
+
 let BLE_WriteBusy = false;    // BLE送信処理
 async function sendAngle() {
-  //接続されていない場合は送信しない
+  // 接続されていない場合は送信しない
   if (!BLE_Char) return;
   if (!started) return;
-  //前回の送信が終わっていなければスキップ
+  // 前回の送信が終わっていなければスキップ
   if (BLE_WriteBusy) return;
-  
   BLE_WriteBusy = true;
-  try{
+  try {
     const theDiff = ((rawHeading - baseOffset + 540) % 360) - 180;
-    const data = new TextEncoder().encode(theDiff.toFixed(1));
+    // 角度のずれ、取得上限、倍率をまとめて送信
+    const sendData = `${theDiff.toFixed(1)},${angleLimit},${angleGain}`;
+    const data = new TextEncoder().encode(sendData);
     // Arduinoへ送信
     await BLE_Char.writeValue(data);
-    BLESendStatus.textContent = "送信中: " + theDiff.toFixed(1) + "°";
-  }catch(error) {
-    BLESendStatus.textContent = "送信エラー: " + error.message;
+    BLE_Status.textContent =`送信中: ${theDiff.toFixed(1)}°`;
+  } catch(error) {
+    BLE_Status.textContent = "送信エラー: " + error.message;
     console.error(error);
-  }finally {
+  } finally {
     BLE_WriteBusy = false;
   }
 }
