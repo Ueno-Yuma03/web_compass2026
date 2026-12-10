@@ -348,7 +348,7 @@
 
 /*タップすると波紋を追加するボタン*/
     .ripple-btn {
-        margin:35px auto 0;
+        margin:40px auto 0;
         display: block;
         padding: 0.3em 1em;
         text-decoration: none;
@@ -420,13 +420,12 @@
     #servoMode{
         display: none;
         justify-content: center;
-        gap: 10px;
-        margin-top: 15px;
+        gap: 8px;
+        margin-top: 10px;
     }
     #servoMode button{
-        padding: 10px 20px;
-        font-size: 16px;
-        border-radius: 8px;
+        padding: 5px 8px;
+        font-size: 10px;
         cursor: pointer;
         background: #FFF;
         color: #779cc7;
@@ -482,7 +481,7 @@
 /*ラベルの要素その２*/
     .degreeLabel{
     position:absolute;
-    font: size 11px;
+    font: size 10px;
     font-weight:bold;
     z-index:5;
     transform: translate(-50%, -50%);
