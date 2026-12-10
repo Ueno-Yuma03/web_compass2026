@@ -419,22 +419,28 @@
 
     #servoMode{
         display: none;
-        justify-content: center;
-        gap: 8px;
         margin-top: 10px;
-        flex-direction: column;
-        align-items: center;
     }
-    #servoMode button{
+    #servoMode-text{
+        text-align: center;
+        margin-bottom: 10px;
+    }
+    #servoMode-buttons {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+    }
+    #servoMode-buttons button{
         padding: 5px 8px;
-        font-size: 10px;
+        font-size: 15px;
         cursor: pointer;
         background: #FFF;
         color: #779cc7;
         border: solid 2px #779cc7;
         border-radius: 2px;
     }
-    #servoMode button:hover{
+    #servoMode-buttons button:hover{
         background: #779cc7;
         color: #FFF;
     }

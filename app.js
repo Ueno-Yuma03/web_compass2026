@@ -432,7 +432,7 @@ BLEConnectBtn.addEventListener("click", async () => {
     const service = await server.getPrimaryService(SERVICE_UUID);     // BLEサービスを取得
     BLE_Char = await service.getCharacteristic(CHARACTERISTIC_UUID);  // 角度データ用の特性を取得
     //BLE_Status.textContent = "Arduinoに接続しました";
-    document.getElementById("servoMode").style.display = "flex";
+    document.getElementById("servoMode").style.display = "block";
   }catch(error) {
     BLE_Status.textContent = "接続失敗：" + error.message;
     console.error(error);
