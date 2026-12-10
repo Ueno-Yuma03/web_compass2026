@@ -5,7 +5,7 @@ const modeButtons =document.querySelectorAll(".mode-btn");
 const miniDials = document.querySelectorAll(".mini-dial");
 const miniFans = document.querySelectorAll(".mini-fanPath");
 //センサー関係
-const tiltWarn = document.getElementById("tilt-warning");
+//const tiltWarn = document.getElementById("tilt-warning");
 const dials = document.querySelectorAll(".dial");
 const ang_val = document.getElementById("ang_val");
 const rp_btn = document.querySelector(".ripple-btn");
@@ -31,14 +31,13 @@ let displayHeading = (rawHeading - baseOffset + 360) % 360;
 let labels = [];
 let Beta = null;
 let Gamma = null;
-// Bluetooth通信
+//Bluetooth通信
 const SERVICE_UUID = "12345678-9012-3456-7890-123456789012";
 const CHARACTERISTIC_UUID = "24681012-2204-2204-2204-141618202224";
 let BLE_Device = null;
 let BLE_Char = null;
 const BLEConnectBtn = document.getElementById("ble-connect-btn");
 const BLE_Status = document.getElementById("ble-status");
-//const BLESendStatus = document.getElementById("ble-send-status");
 
 
 /*モード選択*/
@@ -124,12 +123,12 @@ async function initOrientation() {
     try {
       const permissionState = await DeviceOrientationEvent.requestPermission(true);
       if (permissionState !== "granted") {
-        ang_val.textContent = "センサーの許可が必要です";
+        alert('センサーの許可が必要です');
         return false;
       }
     } catch(err){
       console.error(err);
-      ang_val.textContent = "センサーの許可を取得できませんでした";
+      alert('センサーの許可を取得できませんでした');
       return false;
     }
   }
@@ -171,6 +170,7 @@ function handleOrientation(event) {
   updateCompass();    //すぐに描画用
 }
 
+//コンパスのアップデート
 function updateCompass(){
   let heading;
   if (zero_standard) {
@@ -191,17 +191,10 @@ function updateCompass(){
     ang_val.innerHTML = `左へ <span class="angle">${angle}°</span> ずれてます！`;
   } else {
     ang_val.textContent = "ぴったりです。";
-  }/*
-  debug.innerHTML =
-        `zero = ${zero_standard}<br>` +
-        `display = ${displayHeading.toFixed(1)}<br>`+
-        `visual = ${visualHeading.toFixed(1)}<br>`+
-        `limit = ${limitHeading.toFixed(1)}<br>`+
-        `diff180 = ${diff180.toFixed(1)}<br>`+
-        `diff0 = ${diff0.toFixed(1)}<br>`+
-        `timer = ${timer === null ? "null" : "running"}`;*/
+  }
 }
 
+//コンパスの回転
 function rotateCompass(wrapper, angle) {
     wrapper.querySelector(".dial").style.transform =`translate(-50%, -50%) rotate(${-angle}deg)`;
     wrapper.querySelectorAll(".degreeLabel").forEach(label => {
@@ -209,6 +202,7 @@ function rotateCompass(wrapper, angle) {
     });
 }
 
+//角度別のラベル生成
 function createDeg_labels(){
   document.querySelectorAll(".compass_wrapper").forEach(wrapper => {
     const dial = wrapper.querySelector(".dial");
@@ -331,10 +325,11 @@ document.querySelector('.ripple-btn').addEventListener('click', async function (
   }
   const tiltLimit = 5;
   if (Math.abs(Beta) > tiltLimit || Math.abs(Gamma) > tiltLimit) {
-    tiltWarn.textContent = "スマートフォンを水平にしてください! ";
+    //tiltWarn.textContent = "スマートフォンを水平にしてください! ";
+    alert('スマートフォンを水平にしてください ');
     return;
   }
-  tiltWarn.textContent = "";
+  //tiltWarn.textContent = "";
   baseOffset = rawHeading;
   displayHeading = 0;
   lastDiff = 0;

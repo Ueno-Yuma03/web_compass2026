@@ -182,12 +182,28 @@
     }
 
 /*コンパス本体*/
+/* 角度表示の専用スペース */
+    #angle-display {
+        height: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 10px;
+    }
+    /*角度表示*/
+    #ang_val {
+        text-align: center;
+        font-size: 25px;
+        font-weight: bold;
+        margin: 0;
+    }
+
 /*コンパスを構成する要素 .compass_wrapper */
     .compass_wrapper {
         position:relative;
         width:min(70vw,350px);
         aspect-ratio: 1;
-        margin: 50px auto 0;
+        margin: 40px auto 0;
     }
     /* .circle~.circle1 を統括する要素(回転させる要素) .dial*/
     .dial {
@@ -278,11 +294,13 @@
         z-index:1;
     }
 
-    #ang_val {
+    /*初めのキャリブレーション時に水平かどうかを確認する*/
+    #tilt-warning {
         text-align: center;
-        font-size: 25px;
+        font-size: 20px;
         font-weight: bold;
-        margin-top: 25px;
+        color: red;
+        margin-top: 5px;
     }
 
 /*コンパスの針*/
@@ -335,15 +353,6 @@
         font-weight: bold;
         color: rgb(180, 180, 180);
         text-align: center;
-    }
-
-    /*初めのキャリブレーション時に水平かどうかを確認する*/
-    #tilt-warning {
-        text-align: center;
-        font-size: 20px;
-        font-weight: bold;
-        color: red;
-        margin-top: 5px;
     }
 
 /*タップすると波紋を追加するボタン*/
