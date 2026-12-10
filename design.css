@@ -44,8 +44,8 @@
     /*ミニコンパス*/
     .mini-compass {
         position: relative;
-        width: 150px;
-        height: 150px;
+        width: 140px;
+        height: 140px;
         margin-bottom: 25px;
     }
     /* 円盤 */
@@ -185,9 +185,9 @@
 /*コンパスを構成する要素 .compass_wrapper */
     .compass_wrapper {
         position:relative;
-        width:min(80vw,400px);
+        width:min(70vw,350px);
         aspect-ratio: 1;
-        margin: 60px auto 0;
+        margin: 50px auto 0;
     }
     /* .circle~.circle1 を統括する要素(回転させる要素) .dial*/
     .dial {
@@ -445,7 +445,7 @@
 /*ラベルの要素その２*/
     .degreeLabel{
     position:absolute;
-    font-size:14px;
+    font: size 13px;
     font-weight:bold;
     z-index:5;
     transform: translate(-50%, -50%);
