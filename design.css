@@ -408,12 +408,12 @@
         display: none;
         justify-content: center;
         align-items: center;
-        gap: 50px;
+        gap: 0;
         margin-top: 10px;
     }
-    .range-option {
-        width: 30px;
-        height: 30px;
+    .range-btn {
+        width: 40px;
+        height: 40px;
         border: none;
         border-radius: 50%;
         background-color: #424242;
@@ -422,14 +422,28 @@
         font-weight: bold;
         cursor: pointer;
         transition: all 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
     }
-    .range-option.active {
-        width: 45px;
-        height: 45px;
+    .range-btn.active {
+        width: 60px;
+        height: 60px;
         background-color: #e5e5e5;
         color: #424242;
         font-size: 20px;
-        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .mode-label {
+        font-size: 0.6em;
+    }
+
+    /*モード切替ボタンの間にある線*/
+    .range-divider {
+        width: 40%;
+        height: 5px;
+        background-color: #e5e5e5;
+        border-radius: 20%;
     }
 
     /*Arduinoへ接続するボタン*/

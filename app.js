@@ -43,7 +43,7 @@ const BLE_Status = document.getElementById("ble-status");
 document.querySelectorAll(".mode-btn").forEach(button => {
   button.addEventListener("click", async () => {
     selRange = Number(button.dataset.range);
-    document.querySelectorAll(".range-option").forEach(btn => {
+    document.querySelectorAll(".range-btn").forEach(btn => {
       btn.classList.toggle("active", Number(btn.dataset.range) === selRange);});
     document.getElementById("mode-select").style.display = "none";
     document.getElementById("compass-app").style.display = "block";
@@ -354,12 +354,12 @@ document.querySelector('.ripple-btn').addEventListener('click', async function (
 });
 
 /*モードの途中変更*/
-document.querySelectorAll(".range-option").forEach(button => {
+document.querySelectorAll(".range-btn").forEach(button => {
   button.addEventListener("click", () => {
     selRange = Number(button.dataset.range);
       createDeg_labels();
       updateCompass();
-      document.querySelectorAll(".range-option").forEach(btn => {
+      document.querySelectorAll(".range-btn").forEach(btn => {
         btn.classList.toggle("active", btn === button);
       });
   });
