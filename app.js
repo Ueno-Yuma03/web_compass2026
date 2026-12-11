@@ -5,7 +5,6 @@ const modeButtons =document.querySelectorAll(".mode-btn");
 const miniDials = document.querySelectorAll(".mini-dial");
 const miniFans = document.querySelectorAll(".mini-fanPath");
 //センサー関係
-//const tiltWarn = document.getElementById("tilt-warning");
 const dials = document.querySelectorAll(".dial");
 const ang_val = document.getElementById("ang_val");
 const rp_btn = document.querySelector(".ripple-btn");
@@ -42,71 +41,67 @@ const BLE_Status = document.getElementById("ble-status");
 
 /*モード選択*/
 document.querySelectorAll(".mode-btn").forEach(button => {
-    button.addEventListener("click", async () => {
-        selRange = Number(button.dataset.range);
-        document.getElementById("mode-select").style.display = "none";
-        document.getElementById("compass-app").style.display = "block";
-        // センサー取得開始
-        const ok = await initOrientation();
-        if (!ok) {
-          return;
-        }
-        requestAnimationFrame(() => {
-            createTicks();
-            createDeg_labels();
-        });
+  button.addEventListener("click", async () => {
+    selRange = Number(button.dataset.range);
+    document.querySelectorAll(".range-option").forEach(btn => {
+      btn.classList.toggle("active", Number(btn.dataset.range) === selRange);});
+    document.getElementById("mode-select").style.display = "none";
+    document.getElementById("compass-app").style.display = "block";
+    // センサー取得開始
+    const ok = await initOrientation();
+    if (!ok) {return;}
+    requestAnimationFrame(() => {
+      createTicks(); createDeg_labels();});
     });
 });
 /*ミニコンパス2個制御*/
 function rotateMiniCompass(dial, angle) {
-    dial.style.transform = `translate(-50%, -50%) rotate(${-angle}deg)`;
+  dial.style.transform = `translate(-50%, -50%) rotate(${-angle}deg)`;
 }
 function updateMiniFan(fanPath, angle) {
-    const center = 150;
-    const radius = 137;
-    const startAngle = -90;
-    const endAngle = startAngle + angle;
-    const startRad = startAngle * Math.PI / 180;
-    const endRad = endAngle * Math.PI / 180;
-    const x1 = center + radius * Math.cos(startRad);
-    const y1 = center + radius * Math.sin(startRad);
-    const x2 = center + radius * Math.cos(endRad);
-    const y2 = center + radius * Math.sin(endRad);
-    const largeArcFlag = Math.abs(angle) > 180 ? 1 : 0;
-    fanPath.setAttribute(
-        "d",
-        `M ${center} ${center}
-         L ${x1} ${y1}
-         A ${radius} ${radius} 0 ${largeArcFlag} ${angle >= 0 ? 1 : 0} ${x2} ${y2}
-         Z`
-    );
+  const center = 150;
+  const radius = 137;
+  const startAngle = -90;
+  const endAngle = startAngle + angle;
+  const startRad = startAngle * Math.PI / 180;
+  const endRad = endAngle * Math.PI / 180;
+  const x1 = center + radius * Math.cos(startRad);
+  const y1 = center + radius * Math.sin(startRad);
+  const x2 = center + radius * Math.cos(endRad);
+  const y2 = center + radius * Math.sin(endRad);
+  const largeArcFlag = Math.abs(angle) > 180 ? 1 : 0;
+  fanPath.setAttribute(
+    "d",
+    `M ${center} ${center}
+     L ${x1} ${y1}
+     A ${radius} ${radius} 0 ${largeArcFlag} ${angle >= 0 ? 1 : 0} ${x2} ${y2}
+     Z`);
 }
 function animateMiniCompass() {
-    const dials = document.querySelectorAll(".mini-dial");
-    const fans = document.querySelectorAll(".mini-fanPath");
-    let angle = 0;
-    let direction = 1;
-    function animation() {
-        angle += 0.5 * direction;
-        // 90°まで回ったら反転
-        if (angle >= 90) {
-            angle = 90;
-            direction = -1;
-        }
-        // -90°まで回ったら反転
-        if (angle <= -90) {
-            angle = -90;
-            direction = 1;
-        }
-        dials.forEach((dial, index) => {
-          const range = index === 0 ? 45 : 90;
-          // 90°モード → ±90°
-          // 45°モード → ±45°
-          const miniAngle = angle * range / 90;
-          rotateMiniCompass(dial, miniAngle);
-          updateMiniFan(fans[index], miniAngle, range);
-        });
-          requestAnimationFrame(animation);
+  const dials = document.querySelectorAll(".mini-dial");
+  const fans = document.querySelectorAll(".mini-fanPath");
+  let angle = 0;
+  let direction = 1;
+  function animation() {
+    angle += 0.5 * direction;
+    // 90°まで回ったら反転
+    if (angle >= 90) {
+      angle = 90;
+      direction = -1;
+    }
+    // -90°まで回ったら反転
+    if (angle <= -90) {
+      angle = -90;
+      direction = 1;
+    }
+    dials.forEach((dial, index) => {
+      const range = index === 0 ? 45 : 90;
+      // 90°モード → ±90°
+      // 45°モード → ±45°
+      const miniAngle = angle *range /90;
+      rotateMiniCompass(dial, miniAngle);
+      updateMiniFan(fans[index], miniAngle, range);});
+    requestAnimationFrame(animation);
     }
     animation();
 }
@@ -325,11 +320,9 @@ document.querySelector('.ripple-btn').addEventListener('click', async function (
   }
   const tiltLimit = 5;
   if (Math.abs(Beta) > tiltLimit || Math.abs(Gamma) > tiltLimit) {
-    //tiltWarn.textContent = "スマートフォンを水平にしてください! ";
     alert('スマートフォンを水平にしてください ');
     return;
   }
-  //tiltWarn.textContent = "";
   baseOffset = rawHeading;
   displayHeading = 0;
   lastDiff = 0;
@@ -361,14 +354,14 @@ document.querySelector('.ripple-btn').addEventListener('click', async function (
 });
 
 /*モードの途中変更*/
-document.querySelectorAll(".range-btn").forEach(button => {
+document.querySelectorAll(".range-option").forEach(button => {
   button.addEventListener("click", () => {
     selRange = Number(button.dataset.range);
-    createDeg_labels();
-    updateCompass();
-    document.querySelectorAll(".range-btn").forEach(btn => {
-      btn.classList.toggle("active", btn === button);
-    });
+      createDeg_labels();
+      updateCompass();
+      document.querySelectorAll(".range-option").forEach(btn => {
+        btn.classList.toggle("active", btn === button);
+      });
   });
 });
 

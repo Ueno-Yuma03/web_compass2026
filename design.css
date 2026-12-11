@@ -164,8 +164,8 @@
         padding: 12px 15px;
         font-size: 20px;
         font-weight: bold;
-        background-color: white;
-        color: #333;
+        background-color: #101010;
+        color: white;
         border: 2px solid #101010;
         border-radius: 6px;
         cursor: pointer;
@@ -175,8 +175,8 @@
             color 0.15s;
     }
     .mode-btn:hover {
-        background: #101010;
-        color: white;
+        background: white;
+        color: #101010;
         transform: translateY(-2px);
     }
     .mode-title {
@@ -378,14 +378,14 @@
         display: block;
         padding: 0.3em 1em;
         text-decoration: none;
-        background: #FFF;
-        color: #101010;
-        border: solid 2px #101010;
-        border-radius: 2px;
-    }
-    .ripple-btn:hover{
         background: #101010;
         color: #FFF;
+        border: solid 2px #101010;
+        border-radius: 4px;
+    }
+    .ripple-btn:hover{
+        background: #FFF;
+        color: #101010;
     }
     /* 波紋 */
     .ripple {
@@ -403,28 +403,33 @@
         }
     }
 
-    /*モードを途中から切り替えるボタン*/
-    .range-switch{
+    /*モードを途中から切り替えるスイッチ*/
+    .range-switch {
         display: none;
-        gap: 10px;
         justify-content: center;
+        align-items: center;
+        gap: 50px;
         margin-top: 10px;
     }
-    .range-switch button.active {
-        background-color: #101010;
+    .range-option {
+        width: 30px;
+        height: 30px;
+        border: none;
+        border-radius: 50%;
+        background-color: #424242;
         color: white;
+        font-size: 12px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.2s ease;
     }
-    .range-btn{
-        padding: 0.3em 1em;
-        text-decoration: none;
-        background: #FFF;
-        color: #101010;
-        border: solid 2px #101010;
-        border-radius: 2px;
-    }
-    .range-btn:hover{
-        background: #101010;
-        color: #FFF;
+    .range-option.active {
+        width: 45px;
+        height: 45px;
+        background-color: #e5e5e5;
+        color: #424242;
+        font-size: 20px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
     }
 
     /*Arduinoへ接続するボタン*/
@@ -433,14 +438,14 @@
         display: block;
         padding: 0.3em 1em;
         text-decoration: none;
-        background: #FFF;
-        color: #3880d2;
-        border: solid 2px #3880d2;
-        border-radius: 2px;
-    }
-    #ble-connect-btn:hover{
         background: #3880d2;
         color: #FFF;
+        border: solid 2px #3880d2;
+        border-radius: 4px;
+    }
+    #ble-connect-btn:hover{
+        background: #FFF;
+        color: #3880d2;
     }
 
     #servoMode{
@@ -461,14 +466,14 @@
         padding: 5px 8px;
         font-size: 15px;
         cursor: pointer;
-        background: #FFF;
-        color: #779cc7;
-        border: solid 2px #779cc7;
-        border-radius: 2px;
+        background: #3880d2;
+        color: #FFF;
+        border: solid 2px #3880d2;
+        border-radius: 4px;
     }
     #servoMode-buttons button:hover{
-        background: #779cc7;
-        color: #FFF;
+        background: #FFF;
+        color: #3880d2;
     }
 
 /*ボタンを押した後に扇形の範囲を表示する*/
